@@ -202,7 +202,8 @@ struct LibraryView: View {
                 .overlay(
                     UnevenRoundedRectangle(topLeadingRadius: 32, topTrailingRadius: 32, style: .continuous)
                         .fill(Color.black.opacity(0.45)))
-                .ignoresSafeArea(edges: .bottom)
+                // Runs far past the content so the bottom and overscroll stay covered.
+                .padding(.bottom, -2000)
         )
     }
 }
