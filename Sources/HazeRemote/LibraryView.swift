@@ -37,16 +37,9 @@ struct LibraryView: View {
                         }
                     }
                     .scrollIndicators(.hidden)
-                    // Content fades out before it reaches the status bar and top bar.
-                    .mask {
-                        VStack(spacing: 0) {
-                            Color.clear.frame(height: geo.safeAreaInsets.top + 20)
-                            LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
-                                .frame(height: 56)
-                            Color.black
-                        }
-                        .ignoresSafeArea()
-                    }
+                    // The scroll frame starts under the top bar, so elements fade there; content still draws above it.
+                    .scrollClipDisabled()
+                    .padding(.top, 52)
                     topBar(state)
                 }
             }
@@ -113,6 +106,7 @@ struct LibraryView: View {
                     .padding(.horizontal, 12)
                     .padding(.vertical, 7)
                     .glass(in: Capsule())
+                    .fadeAtEdges()
             }
             if let current = state.current {
                 VStack(alignment: .leading, spacing: 4) {
@@ -125,7 +119,9 @@ struct LibraryView: View {
                         .contentTransition(.opacity)
                 }
                 .shadow(color: .black.opacity(0.3), radius: 12)
+                .fadeAtEdges()
                 controls(state, current: current)
+                    .fadeAtEdges()
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -185,12 +181,14 @@ struct LibraryView: View {
                 .padding(.horizontal, 20)
             }
             .scrollIndicators(.hidden)
+            .fadeAtEdges()
 
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)],
                       spacing: 18) {
                 ForEach(items) { item in
                     Tile(item: item, isCurrent: item.id == state.currentID,
                          isFavorite: favorites.contains(item.id.uuidString))
+                        .fadeAtEdges()
                         .onTapGesture { client.apply(item) }
                         .contextMenu {
                             Button("Plein écran", systemImage: "arrow.up.left.and.arrow.down.right") { selected = item }
@@ -263,5 +261,28 @@ private struct Tile: View {
             let loaded = await client.preview(for: item)
             withAnimation(.easeOut(duration: 0.25)) { image = loaded }
         }
+    }
+}
+
+extension View {
+    /// Fades and slides 12 pt as it leaves the scroll frame, like Florin's editorial pages.
+    func fadeAtEdges() -> some View { modifier(FadeAtEdges()) }
+}
+
+private struct FadeAtEdges: ViewModifier {
+    /// Armed after the first layout: before it, every view reads as off-screen and jumps in.
+    @State private var armed = false
+
+    func body(content: Content) -> some View {
+        content
+            .scrollTransition(axis: .vertical) { [isArmed = armed] view, phase in
+                view
+                    .opacity(!isArmed || phase.isIdentity ? 1 : 0)
+                    .offset(y: !isArmed || phase.isIdentity ? 0 : 12)
+            }
+            .task {
+                try? await Task.sleep(for: .milliseconds(150))
+                armed = true
+            }
     }
 }
