@@ -21,7 +21,7 @@ struct ConnectView: View {
                 Spacer()
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Haze")
-                        .font(.system(size: 54, weight: .semibold, design: .rounded))
+                        .font(.system(size: 54, weight: .semibold))
                     Text("Les fonds d’écran de ton Mac, dans ta poche.")
                         .font(.title3)
                         .foregroundStyle(.white.opacity(0.75))

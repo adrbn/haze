@@ -33,7 +33,7 @@ struct DetailView: View {
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.white.opacity(0.75))
                     Text(item.name)
-                        .font(.system(size: 40, weight: .semibold, design: .rounded))
+                        .font(.system(size: 40, weight: .semibold))
                         .lineLimit(2)
                         .padding(.bottom, 22)
                     Button {

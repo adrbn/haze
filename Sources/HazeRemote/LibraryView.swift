@@ -110,7 +110,7 @@ struct LibraryView: View {
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(.white.opacity(0.75))
                     Text(current.name)
-                        .font(.system(size: 38, weight: .semibold, design: .rounded))
+                        .font(.system(size: 38, weight: .semibold))
                         .lineLimit(2)
                         .contentTransition(.opacity)
                 }
@@ -181,9 +181,9 @@ struct LibraryView: View {
                 ForEach(items) { item in
                     Tile(item: item, isCurrent: item.id == state.currentID,
                          isFavorite: favorites.contains(item.id.uuidString))
-                        .onTapGesture { selected = item }
+                        .onTapGesture { client.apply(item) }
                         .contextMenu {
-                            Button("Mettre sur le Mac", systemImage: "desktopcomputer") { client.apply(item) }
+                            Button("Plein écran", systemImage: "arrow.up.left.and.arrow.down.right") { selected = item }
                         } preview: {
                             LiveWallpaperView(item: item)
                                 .frame(width: 340, height: 212)
