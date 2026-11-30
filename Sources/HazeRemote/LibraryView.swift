@@ -37,6 +37,16 @@ struct LibraryView: View {
                         }
                     }
                     .scrollIndicators(.hidden)
+                    // Content fades out before it reaches the status bar and top bar.
+                    .mask {
+                        VStack(spacing: 0) {
+                            Color.clear.frame(height: geo.safeAreaInsets.top + 20)
+                            LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
+                                .frame(height: 56)
+                            Color.black
+                        }
+                        .ignoresSafeArea()
+                    }
                     topBar(state)
                 }
             }
