@@ -1,4 +1,10 @@
+#if os(macOS)
 import AppKit
+public typealias PlatformView = NSView
+#else
+import UIKit
+public typealias PlatformView = UIView
+#endif
 import AVFoundation
 import QuartzCore
 
@@ -8,7 +14,7 @@ import QuartzCore
 ///
 /// All methods are expected to be called on the main thread.
 public protocol WallpaperRenderer: AnyObject {
-    var view: NSView { get }
+    var view: PlatformView { get }
     func start()
     func pause()
     func resume()

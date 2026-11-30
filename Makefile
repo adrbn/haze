@@ -26,7 +26,7 @@ STAMP    = $(if $(VERSION),MARKETING_VERSION="$(VERSION)" CURRENT_PROJECT_VERSIO
 #   xcrun notarytool store-credentials haze --key AuthKey_XXX.p8 --key-id KEYID --issuer ISSUER
 NOTARY_PROFILE ?= haze
 
-.PHONY: all generate build test release release-signed release-publish run install install-saver notarize verify-signature clean
+.PHONY: all generate build test release release-signed release-publish run install install-saver notarize verify-signature remote-ota clean
 
 all: build
 
@@ -102,6 +102,11 @@ install-saver: build
 	@rm -rf "$(SAVER_DIR)/HazeSaver.saver"
 	@cp -R "$(DEBUG_APP)/Contents/Resources/HazeSaver.saver" "$(SAVER_DIR)/"
 	@echo "Installed to $(SAVER_DIR)/HazeSaver.saver — pick it in Screen Saver settings"
+
+## Haze Remote (iPhone): build, sign with the team wildcard profile, publish over
+## the tailnet. Settings in scripts/ota.env (see the script header).
+remote-ota: generate
+	./scripts/remote-ota.sh
 
 clean:
 	rm -rf Haze.xcodeproj build

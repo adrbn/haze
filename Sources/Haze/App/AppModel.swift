@@ -10,6 +10,7 @@ final class AppModel: ObservableObject {
 
     let library = LibraryManager()
     private let wallpaper = WallpaperController()
+    private lazy var remote = RemoteServer(model: self)
 
     @Published var settings: AppSettings
     @Published private(set) var items: [ContentItem] = []
@@ -63,6 +64,7 @@ final class AppModel: ObservableObject {
         }
         syncCurrentSpeed()
         syncSystemWallpaper()
+        remote.setEnabled(settings.remoteEnabled)
 
         // Once the window server settles (it isn't ready right at launch), bind the
         // wallpaper window to every Space. `reaffirm` forces it onto all managed
@@ -305,7 +307,9 @@ final class AppModel: ObservableObject {
         let launchChanged = newSettings.launchAtLogin != settings.launchAtLogin
         let soundChanged = newSettings.videoSoundEnabled != settings.videoSoundEnabled
         let matchChanged = newSettings.matchSystemWallpaper != settings.matchSystemWallpaper
+        let remoteChanged = newSettings.remoteEnabled != settings.remoteEnabled
         settings = newSettings
+        if remoteChanged { remote.setEnabled(newSettings.remoteEnabled) }
         wallpaper.updateSettings(newSettings)
         if launchChanged { LaunchAtLogin.setEnabled(newSettings.launchAtLogin) }
         // Always, not only on change: if the glyph and the setting ever disagree,

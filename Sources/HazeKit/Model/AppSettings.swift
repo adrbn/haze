@@ -65,6 +65,11 @@ public struct AppSettings: Codable, Sendable, Equatable {
     /// opening it again (Finder, Spotlight), which also brings the glyph back.
     public var showMenuBarIcon: Bool
 
+    /// Let the Haze Remote iPhone app find and control this Mac.
+    public var remoteEnabled: Bool
+    /// Shared secret handed to iPhones the user approved; `nil` = none paired.
+    public var remoteToken: String?
+
     public init(version: Int = AppSettings.currentVersion,
                 wallpaperItemID: UUID? = nil,
                 screensaverItemID: UUID? = nil,
@@ -82,7 +87,9 @@ public struct AppSettings: Codable, Sendable, Equatable {
                 barEdge: BarEdge = .top,
                 matchSystemWallpaper: Bool = true,
                 savedSystemWallpaperPath: String? = nil,
-                showMenuBarIcon: Bool = true) {
+                showMenuBarIcon: Bool = true,
+                remoteEnabled: Bool = true,
+                remoteToken: String? = nil) {
         self.version = version
         self.wallpaperItemID = wallpaperItemID
         self.screensaverItemID = screensaverItemID
@@ -101,6 +108,8 @@ public struct AppSettings: Codable, Sendable, Equatable {
         self.matchSystemWallpaper = matchSystemWallpaper
         self.savedSystemWallpaperPath = savedSystemWallpaperPath
         self.showMenuBarIcon = showMenuBarIcon
+        self.remoteEnabled = remoteEnabled
+        self.remoteToken = remoteToken
     }
 
     public static let `default` = AppSettings()
@@ -127,5 +136,7 @@ public struct AppSettings: Codable, Sendable, Equatable {
         matchSystemWallpaper = try c.decodeIfPresent(Bool.self, forKey: .matchSystemWallpaper) ?? d.matchSystemWallpaper
         savedSystemWallpaperPath = try c.decodeIfPresent(String.self, forKey: .savedSystemWallpaperPath)
         showMenuBarIcon = try c.decodeIfPresent(Bool.self, forKey: .showMenuBarIcon) ?? d.showMenuBarIcon
+        remoteEnabled = try c.decodeIfPresent(Bool.self, forKey: .remoteEnabled) ?? d.remoteEnabled
+        remoteToken = try c.decodeIfPresent(String.self, forKey: .remoteToken)
     }
 }

@@ -1,4 +1,8 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import MetalKit
 import MetalPerformanceShaders
 import QuartzCore
@@ -63,7 +67,7 @@ public final class ShaderGradientRenderer: NSObject, WallpaperRenderer, MTKViewD
     private var blurSigma: Float = -1
     private var compositePipeline: MTLRenderPipelineState?
 
-    public var view: NSView { mtkView }
+    public var view: PlatformView { mtkView }
 
     public init?(config: ShaderGradientConfig, fpsCap: Int = 0) {
         guard let device = MTLCreateSystemDefaultDevice(),
@@ -82,11 +86,13 @@ public final class ShaderGradientRenderer: NSObject, WallpaperRenderer, MTKViewD
         mtkView.depthStencilPixelFormat = .invalid   // depth lives in our MSAA target
         mtkView.clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
         mtkView.framebufferOnly = true   // MPS writes an offscreen; the drawable is only a render target
+        #if os(macOS)
         mtkView.wantsLayer = true
         // Non-opaque so the poster behind it shows during Space swipes / Mission
         // Control (Metal can't be captured there). The mesh + clearColor fill the
         // frame opaquely (alpha 1), so live viewing is unchanged.
         mtkView.layer?.isOpaque = false
+        #endif
         mtkView.enableSetNeedsDisplay = false
         mtkView.isPaused = true
         mtkView.preferredFramesPerSecond = effectiveFPS

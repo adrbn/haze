@@ -26,6 +26,12 @@
 	<string>public.app-category.utilities</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Haze Remote on your iPhone finds and controls this Mac over the local network.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_haze._tcp</string>
+	</array>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Haze contributors — GPL-3.0</string>
 	<!-- Sparkle auto-update. SUPublicEDKey is the public half of the EdDSA key

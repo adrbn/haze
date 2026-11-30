@@ -16,6 +16,7 @@ final class CappedMTKView: MTKView {
 
     required init(coder: NSCoder) { fatalError("init(coder:) not used") }
 
+    #if os(macOS)
     override func layout() {
         super.layout()
         updateDrawableSize()
@@ -26,8 +27,22 @@ final class CappedMTKView: MTKView {
         updateDrawableSize()
     }
 
+    private var scale: CGFloat { window?.backingScaleFactor ?? layer?.contentsScale ?? 2 }
+    #else
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        updateDrawableSize()
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        updateDrawableSize()
+    }
+
+    private var scale: CGFloat { window?.screen.scale ?? contentScaleFactor }
+    #endif
+
     private func updateDrawableSize() {
-        let scale = window?.backingScaleFactor ?? layer?.contentsScale ?? 2
         var w = bounds.width * scale
         var h = bounds.height * scale
         guard w > 1, h > 1 else { return }

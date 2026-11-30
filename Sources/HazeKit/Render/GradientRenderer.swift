@@ -1,4 +1,8 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import MetalKit
 import MetalPerformanceShaders
 import QuartzCore
@@ -27,7 +31,7 @@ public final class GradientRenderer: NSObject, WallpaperRenderer, MTKViewDelegat
     private var blurSigma: Float = -1
     private var compositePipeline: MTLRenderPipelineState?
 
-    public var view: NSView { mtkView }
+    public var view: PlatformView { mtkView }
 
     public init?(config: GradientConfig, fpsCap: Int = 0) {
         guard let device = MTLCreateSystemDefaultDevice(),
@@ -44,11 +48,13 @@ public final class GradientRenderer: NSObject, WallpaperRenderer, MTKViewDelegat
 
         mtkView.colorPixelFormat = .bgra8Unorm
         mtkView.framebufferOnly = true   // MPS writes an offscreen; the drawable is only a render target
+        #if os(macOS)
         mtkView.wantsLayer = true
         // Non-opaque so the poster behind it shows during Space swipes / Mission
         // Control (where Metal can't be captured). Frames are opaque, so live
         // viewing is unchanged.
         mtkView.layer?.isOpaque = false
+        #endif
         mtkView.enableSetNeedsDisplay = false
         mtkView.isPaused = true
         mtkView.preferredFramesPerSecond = effectiveFPS

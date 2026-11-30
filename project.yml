@@ -100,6 +100,57 @@ targets:
         ENABLE_HARDENED_RUNTIME: "YES"
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @loader_path/../Frameworks @executable_path/../Frameworks"
 
+  # iPhone remote. Compiles the platform-neutral half of HazeKit (models,
+  # presets, Metal shaders + gradient renderers) straight in, so the phone
+  # draws gradients with the very same shaders as the Mac.
+  HazeRemote:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Sources/HazeRemote
+      - path: Sources/HazeKit/Model
+      - path: Sources/HazeKit/Gradient
+      - path: Sources/HazeKit/Shared/Logger.swift
+      - path: Sources/HazeKit/Shared/ContentStore.swift
+      - path: Sources/HazeKit/Render/WallpaperRenderer.swift
+      - path: Sources/HazeKit/Render/CappedMTKView.swift
+      - path: Sources/HazeKit/Render/GradientRenderer.swift
+      - path: Sources/HazeKit/Render/ShaderGradientRenderer.swift
+      - path: Sources/HazeKit/Render/ShaderGradientGeometry.swift
+      - path: Sources/HazeKit/Render/GradientSnapshot.swift
+      - path: Sources/HazeKit/Render/StillFrame.swift
+      - path: Sources/HazeKit/Shared/ContentSignature.swift
+    info:
+      path: Sources/HazeRemote/Info.plist
+      properties:
+        CFBundleDisplayName: Haze
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: Haze trouve ton Mac sur le Wi-Fi pour piloter ses fonds d’écran.
+        NSBonjourServices: [_haze._tcp]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSExceptionDomains:
+            ts.net:
+              NSIncludesSubdomains: true
+              NSExceptionAllowsInsecureHTTPLoads: true
+    scheme: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adrbn.haze.remote
+        PRODUCT_NAME: HazeRemote
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        CODE_SIGNING_REQUIRED: "YES"
+        ENABLE_HARDENED_RUNTIME: "NO"
+
   HazeKitTests:
     type: bundle.unit-test
     platform: macOS

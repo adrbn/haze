@@ -179,6 +179,21 @@ of them it falls back to an ad-hoc build — which cannot auto-update, so prefer
 local path unless you need releases without your Mac.
 </details>
 
+## Haze Remote (iPhone)
+
+A small native iPhone app that drives Haze from the couch. It lists the Macs on your
+Wi‑Fi (Bonjour) or takes a typed address (e.g. the Mac’s Tailscale name). It shows the
+library with previews and plays the real wallpapers live: gradients run on Haze’s own
+Metal shaders, and videos and GIFs stream from the Mac. It can also switch the wallpaper,
+pause it and change its speed.
+
+- **On the Mac:** Settings → iPhone → *Allow Haze Remote* (on by default). The first time an
+  iPhone connects, Haze asks you to **Allow** it. After that the iPhone keeps a token in its
+  Keychain. *Unpair all iPhones* revokes every token.
+- **Network:** port `52627`, plain HTTP with a bearer token. Use it only on your LAN or tailnet.
+- **Build:** `make remote-ota` publishes an install page over Tailscale. For a cable
+  install, open the `HazeRemote` scheme in Xcode.
+
 ## Installing the screensaver
 
 In the app: **Screensaver → Install**, then **Open Screen Saver Settings** and

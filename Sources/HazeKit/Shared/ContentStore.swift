@@ -29,7 +29,11 @@ public enum ContentStore {
         if !user.isEmpty {
             return URL(fileURLWithPath: "/Users/\(user)", isDirectory: true)
         }
+        #if os(macOS)
         return FileManager.default.homeDirectoryForCurrentUser
+        #else
+        return URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
+        #endif
     }
 
     /// `~/Library/Application Support/Haze` (real path, sandbox-proof)

@@ -32,3 +32,4 @@ dist/
 
 # Sparkle signing key backup — NEVER commit (this is the private update-signing key)
 .secrets/
+scripts/ota.env

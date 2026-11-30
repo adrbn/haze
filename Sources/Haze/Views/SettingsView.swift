@@ -51,6 +51,20 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
 
+                Section("iPhone") {
+                    Toggle("Allow Haze Remote", isOn: boolBinding(\.remoteEnabled))
+                    Text("Haze Remote finds this Mac on the same Wi-Fi. Elsewhere, over Tailscale, type this Mac’s Tailscale name in the app.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    if model.settings.remoteToken != nil {
+                        Button("Unpair all iPhones") {
+                            var updated = model.settings
+                            updated.remoteToken = nil
+                            model.updateSettings(updated)
+                        }
+                    }
+                }
+
                 Section("Startup") {
                     Toggle("Launch Haze at login", isOn: boolBinding(\.launchAtLogin))
                 }
